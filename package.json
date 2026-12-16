@@ -2,10 +2,11 @@
   "name": "personalnotebookreact",
   "private": true,
   "version": "0.0.0",
-  "homepage": "https://danilcc1.github.io/PersonalNotebookReact/",
+  "homepage": "https://danilcc1.github.io/PersonalNotebookRedux",
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "server": "json-server --watch db.json --port 3001",
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
@@ -13,8 +14,11 @@
     "deploy": "gh-pages -d dist"
   },
   "dependencies": {
+    "@reduxjs/toolkit": "^2.16.0",
+    "json-server": "^1.0.0-beta.15",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "react-redux": "^9.3.1",
     "react-router-dom": "^7.18.7"
   },
   "devDependencies": {

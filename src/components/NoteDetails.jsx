@@ -1,13 +1,36 @@
-﻿import { useState } from 'react';
+﻿import { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
+import { useSelector, useDispatch } from 'react-redux';
+import {
+  fetchNotes,
+  updateNote,
+  deleteNote,
+} from '../features/notes/notesSlice';
 import NoteForm from './NoteForm';
 
-export default function NoteDetails({ notes, onUpdate, onDelete }) {
+export default function NoteDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const dispatch = useDispatch();
+
+  const { items: notes, status } = useSelector((state) => state.notes);
   const [isEditing, setIsEditing] = useState(false);
 
+  useEffect(() => {
+    if (status === 'idle') {
+      dispatch(fetchNotes());
+    }
+  }, [status, dispatch]);
+
   const note = notes.find((item) => item.id === id);
+
+  if (status === 'loading') {
+    return (
+      <section className="card-panel">
+        <p>Завантаження нотатки...</p>
+      </section>
+    );
+  }
 
   if (!note) {
     return (
@@ -22,16 +45,13 @@ export default function NoteDetails({ notes, onUpdate, onDelete }) {
   }
 
   const handleSave = (updatedData) => {
-    onUpdate(note.id, updatedData);
+    dispatch(updateNote({ id: note.id, updatedData }));
     setIsEditing(false);
   };
 
   const handleDeleteAndBack = () => {
-    onDelete(note.id);
-    const stillExists = JSON.parse(
-      localStorage.getItem('personalNotebookNotesReact') || '[]'
-    ).some((n) => n.id === note.id);
-    if (!stillExists) {
+    if (window.confirm(`Видалити нотатку «${note.title}»?`)) {
+      dispatch(deleteNote(note.id));
       navigate('/');
     }
   };

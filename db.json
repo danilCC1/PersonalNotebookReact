@@ -1,0 +1,15 @@
+{
+  "notes": [
+    {
+      "id": "1",
+      "title": "Вивчення Redux Toolkit",
+      "text": "Перенесення стану нотаток у глобальний Store за допомогою createSlice та createAsyncThunk.",
+      "tags": [
+        "Навчання",
+        "Redux"
+      ],
+      "createdAt": "2026-12-16"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

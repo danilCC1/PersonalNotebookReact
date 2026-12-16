@@ -1,4 +1,6 @@
 ﻿import { useState } from 'react';
+import { useDispatch } from 'react-redux';
+import { addNote } from '../features/notes/notesSlice';
 
 const MAX_LENGTH = 500;
 
@@ -8,6 +10,7 @@ export default function NoteForm({
   onCancel,
   submitLabel = 'Додати нотатку',
 }) {
+  const dispatch = useDispatch();
   const today = new Date().toISOString().split('T')[0];
 
   const [title, setTitle] = useState(initialData ? initialData.title : '');
@@ -50,12 +53,18 @@ export default function NoteForm({
       .map((tag) => tag.trim().replace(/^#/, ''))
       .filter((tag, index, arr) => tag.length > 0 && arr.indexOf(tag) === index);
 
-    onSubmit({
+    const notePayload = {
       title: title.trim(),
       text: text.trim(),
       createdAt,
       tags: parsedTags,
-    });
+    };
+
+    if (onSubmit) {
+      onSubmit(notePayload);
+    } else {
+      dispatch(addNote(notePayload));
+    }
 
     if (!initialData) {
       setTitle('');
